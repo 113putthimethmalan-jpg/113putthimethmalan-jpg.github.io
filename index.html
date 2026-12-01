@@ -2,59 +2,44 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b25">
-<title>ลอยกระทง | คืนแห่งแสงจันทร์</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakura Dream</title>
+<meta name="theme-color" content="#2a1f5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
-  <div class="stars"></div><div class="moon"></div><div class="temple"></div><div class="river"></div>
-  <div class="hero-content">
-    <div class="eyebrow">LOY KRATHONG FESTIVAL</div>
-    <h1>คืนแห่งแสงจันทร์</h1>
-    <p>ร่วมสืบสานประเพณีไทยในคืนวันเพ็ญ<br>สร้างกระทงของคุณ เขียนคำอธิษฐาน แล้วปล่อยความปรารถนาให้ลอยไปกับสายน้ำ</p>
-    <button class="btn" onclick="document.querySelector('#create').scrollIntoView({behavior:'smooth'})">🪷 เริ่มสร้างกระทง</button>
-    <span class="scroll">เลื่อนลงเพื่อร่วมลอยกระทง　⌄</span>
-  </div>
-</header>
-<main>
-  <section id="create">
-    <div class="section-head"><small>CREATE YOUR KRATHONG</small><h2>สร้างกระทงของคุณ</h2><p>เลือกสีสันและดอกไม้ในแบบที่ชอบ</p></div>
-    <div class="panel builder">
-      <div class="preview-wrap">
-        <div class="krathong" id="preview">
-          <div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div>
-          <div class="k-base" id="base"></div><div class="flower" id="flower">🌼</div><div class="candle"></div><div class="flame"></div>
-        </div>
-      </div>
-      <div class="controls">
-        <div class="field"><label>เลือกสีฐานกระทง</label><div class="colors" id="colors">
-          <button class="swatch active" style="background:#b77b35" data-color="#b77b35" aria-label="สีน้ำตาล"></button>
-          <button class="swatch" style="background:#d5a6b7" data-color="#d5a6b7" aria-label="สีชมพู"></button>
-          <button class="swatch" style="background:#d7bd63" data-color="#d7bd63" aria-label="สีทอง"></button>
-          <button class="swatch" style="background:#a9c6a0" data-color="#a9c6a0" aria-label="สีเขียว"></button>
-          <button class="swatch" style="background:#9eb8d4" data-color="#9eb8d4" aria-label="สีฟ้า"></button>
-        </div></div>
-        <div class="field"><label for="flowerSelect">เลือกดอกไม้ประดับ</label><select id="flowerSelect"><option value="🌼">ดอกดาวเรือง 🌼</option><option value="🌸">ดอกบัวสีชมพู 🌸</option><option value="🪷">ดอกบัว 🪷</option><option value="🌺">ดอกชบา 🌺</option><option value="💐">ช่อดอกไม้ 💐</option></select></div>
-        <div class="field"><label for="wish">คำอธิษฐานของคุณ</label><textarea id="wish" maxlength="180" placeholder="ขอให้ปีนี้เต็มไปด้วยความสุข..."></textarea></div>
-        <div class="field"><label for="nickname">ชื่อของคุณ (ไม่บังคับ)</label><input id="nickname" maxlength="30" placeholder="ใส่ชื่อเล่น"></div>
-        <div class="actions"><button class="btn" id="floatBtn">🕯️ ลอยกระทง</button><button class="btn secondary" id="resetBtn">เริ่มใหม่</button></div>
+<div class="sky"></div>
+<div class="moon"></div>
+<div id="stars"></div>
+<canvas id="petals"></canvas>
+<main class="card">
+  <section class="left">
+    <div class="avatar-wrap">
+      <img id="avatar" class="avatar" alt="avatar">
+      <span class="dot"></span>
+    </div>
+    <h1 id="name"></h1>
+    <p class="status"><span class="pulse"></span><span id="status"></span></p>
+    <p id="bio" class="bio"></p>
+    <div id="tags" class="tags"></div>
+  </section>
+  <section class="right">
+    <nav id="links" class="links"></nav>
+    <div class="player">
+      <button id="play" class="play" aria-label="Play / Pause">▶</button>
+      <div class="info">
+        <b id="song"></b><small id="artist"></small>
+        <div class="bar"><i id="fill"></i></div>
       </div>
     </div>
-  </section>
-  <section style="margin-top:75px" id="river">
-    <div class="section-head"><small>LET YOUR WISH FLOAT</small><h2>สายน้ำแห่งคำอธิษฐาน</h2><p>กระทงของคุณจะค่อย ๆ ลอยไปตามสายน้ำ</p></div>
-    <div class="river-stage" id="riverStage"><div class="river-label">แม่น้ำแห่งความปรารถนา ✨</div></div>
-    <div class="counter"><strong id="count">0</strong>กระทงที่ลอยในคืนนี้</div>
-    <div class="wishes" id="wishes"></div>
+    <div id="player-box" class="yt"></div>
   </section>
 </main>
-<footer>🪷 สืบสานประเพณีไทย • สุขสันต์วันลอยกระทง 🪷<br><span>ขอให้ทุกคำอธิษฐานเต็มไปด้วยความหวังและสิ่งดี ๆ</span></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets.js"></script>
+<script src="config.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
 <script src="script.js"></script>
 </body>
 </html>
